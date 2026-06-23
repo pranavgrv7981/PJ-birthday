@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Prakjyoti 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #FFF8F2;
+    color: #3a2a2a;
+    overflow-x: hidden;
+  }
+
+  /* ── PALETTE ── */
+  :root {
+    --blush:    #F9D4DC;
+    --rose:     #E8849A;
+    --deep:     #C45C78;
+    --lavender: #EAD5F5;
+    --violet:   #B48FD4;
+    --cream:    #FFF8F2;
+    --warm:     #FFF0E8;
+    --ink:      #3a2a2a;
+    --muted:    #9a7a7a;
+  }
+
+  /* ── PETALS ── */
+  #petal-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── MUSIC PLAYER ── */
+  #music-player {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: white;
+    border: 1.5px solid var(--blush);
+    border-radius: 50px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(200,100,120,0.15);
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  #music-btn {
+    background: var(--deep);
+    border: none;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  #music-btn:hover { transform: scale(1.1); }
+  #music-btn svg { width: 14px; height: 14px; fill: white; }
+  #song-name { max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ── SECTIONS COMMON ── */
+  section {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  /* ── SECTION 1: SPLASH ── */
+  #splash {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #EBD6FB;
+    background-image: url('Cover.png?v=2');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  @media (orientation: portrait) {
+    #splash {
+      background-size: contain;
+      background-position: center bottom;
+    }
+  }
+  #splash-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(20px, 4vw, 30px);
+    color: var(--deep);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  #splash-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 10vw, 88px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 12px 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 4px;
+  }
+  .name-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: charIn 0.5s ease forwards;
+  }
+  #splash-tap {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 2.2s forwards, pulse 2s ease 3.2s infinite;
+  }
+
+  /* ── SECTION 2: LANDING ── */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--cream);
+  }
+  #confetti-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .landing-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--rose);
+    margin-bottom: 12px;
+  }
+  .landing-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 700px;
+  }
+  .landing-heading em {
+    font-style: italic;
+    color: var(--deep);
+  }
+  .landing-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--muted);
+    margin-top: 20px;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .scroll-hint {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-hint svg { width: 20px; height: 20px; stroke: var(--rose); fill: none; }
+
+  /* ── SECTION 3: ENVELOPES ── */
+  #envelopes {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--warm) 100%);
+  }
+  .section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(32px, 6vw, 52px);
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+  }
+  .envelopes-grid {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 900px;
+  }
+  .env-wrapper {
+    position: relative;
+    width: 260px;
+    flex-shrink: 0;
+  }
+  .envelope {
+    width: 260px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+  .envelope:hover { transform: translateY(-6px); }
+  .env-body {
+    background: var(--blush);
+    border-radius: 4px 4px 8px 8px;
+    height: 170px;
+    position: relative;
+    border: 1.5px solid #f0b8c8;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20px;
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 90px;
+    background: #f5c2d0;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    border-bottom: 1.5px solid #f0b8c8;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.5s ease, background 0.3s;
+    z-index: 2;
+  }
+  .envelope.open .env-flap {
+    transform: rotateX(-180deg);
+    background: #eaaabe;
+  }
+  .env-seal {
+    width: 44px; height: 44px;
+    background: var(--deep);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -20%);
+    z-index: 3;
+    transition: opacity 0.3s;
+    box-shadow: 0 2px 8px rgba(196,92,120,0.3);
+  }
+  .envelope.open .env-seal { opacity: 0; pointer-events: none; }
+  .env-seal span { font-size: 20px; }
+  .env-sender {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    color: var(--deep);
+    position: relative;
+    z-index: 1;
+  }
+  /* Modal Backdrop */
+  .letter-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(40, 20, 45, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    transition: opacity 0.3s ease;
+  }
+  .letter-backdrop.visible {
+    display: block;
+  }
+
+  /* Redesigned Letter Card Modal */
+  .letter-card {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #fff8f8;
+    border-radius: 16px;
+    padding: 36px 32px;
+    border: 2px solid var(--blush);
+    text-align: left;
+    z-index: 1000;
+    box-shadow: 0 12px 36px rgba(120, 60, 100, 0.25);
+    animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .letter-card.visible {
+    display: block;
+  }
+  .letter-from {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: var(--deep);
+    margin-bottom: 16px;
+    padding-right: 24px;
+  }
+  .letter-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+  .letter-photo {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 16px;
+    object-fit: cover;
+    display: block;
+  }
+  .letter-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: color 0.2s, transform 0.2s;
+    line-height: 1;
+  }
+  .letter-close:hover {
+    color: var(--deep);
+    transform: scale(1.15);
+  }
+
+  @keyframes zoomIn {
+    from { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+
+  /* ── SECTION 4: MEMORY WALL ── */
+  #memories {
+    padding: 80px 24px;
+    background: var(--lavender);
+  }
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  @media (max-width: 640px) { .polaroid-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 400px) { .polaroid-grid { grid-template-columns: 1fr; } }
+  .polaroid {
+    background: white;
+    padding: 14px 14px 56px;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(100,60,120,0.12);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+  }
+  .polaroid:hover { box-shadow: 0 8px 28px rgba(100,60,120,0.2); transform: translateY(-4px) !important; }
+  .polaroid.revealed { opacity: 1; transform: translateY(0); }
+  .polaroid:nth-child(6n+1) { transform: rotate(-3deg); }
+  .polaroid:nth-child(6n+2) { transform: rotate(2deg); }
+  .polaroid:nth-child(6n+3) { transform: rotate(-2deg); }
+  .polaroid:nth-child(6n+4) { transform: rotate(3deg); }
+  .polaroid:nth-child(6n+5) { transform: rotate(-1deg); }
+  .polaroid:nth-child(6n)   { transform: rotate(2deg); }
+  .polaroid.revealed:nth-child(6n+1) { transform: rotate(-3deg) translateY(0); }
+  .polaroid.revealed:nth-child(6n+2) { transform: rotate(2deg) translateY(0); }
+  .polaroid.revealed:nth-child(6n+3) { transform: rotate(-2deg) translateY(0); }
+  .polaroid.revealed:nth-child(6n+4) { transform: rotate(3deg) translateY(0); }
+  .polaroid.revealed:nth-child(6n+5) { transform: rotate(-1deg) translateY(0); }
+  .polaroid.revealed:nth-child(6n)   { transform: rotate(2deg) translateY(0); }
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+    border-radius: 2px;
+  }
+  .polaroid-img-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #f5d0e0, #e0c8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    border-radius: 2px;
+  }
+  .polaroid-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 16px;
+    color: var(--ink);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ── SECTION 5: TIMELINE ── */
+  #timeline {
+    padding: 80px 24px;
+    background: var(--cream);
+  }
+  .timeline-line {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--blush);
+    transform: translateX(-50%);
+  }
+  .timeline-entry {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 30px);
+    margin-bottom: 48px;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-entry:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 30px);
+    transform: translateX(30px);
+  }
+  .timeline-entry.revealed { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    width: 14px; height: 14px;
+    background: var(--deep);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--rose);
+  }
+  .timeline-content {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1.5px solid var(--blush);
+    max-width: 260px;
+  }
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rose);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .timeline-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  /* ── SECTION 6: CLOSING ── */
+  #closing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    background: linear-gradient(160deg, #F5E8FF 0%, #FFE8F0 50%, #FFF0E8 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .closing-wish {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(22px, 4.5vw, 40px);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 620px;
+    margin-bottom: 32px;
+  }
+  .closing-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--deep);
+  }
+  .closing-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 0; right: 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .hearts-container {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatHeart linear infinite;
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes charIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(8px); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatHeart {
+    0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-110vh) scale(1.2); }
+  }
+
+  /* ── REVEAL CLASS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PETAL CANVAS -->
+<canvas id="petal-canvas"></canvas>
+
+<!-- MUSIC PLAYER -->
+<div id="music-player">
+  <button id="music-btn" aria-label="Play or pause music">
+    <svg id="play-icon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    <svg id="pause-icon" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  </button>
+  <span id="song-name">Birthday Song 🎵</span>
+</div>
+
+<!-- HTML5 AUDIO PLAYER (primary — place song.mp3 in this folder) -->
+<audio id="bg-audio" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg"/>
+</audio>
+
+<!-- YOUTUBE FALLBACK PLAYER -->
+<div id="yt-player" style="position: fixed; top: -9999px; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — SPLASH
+══════════════════════════════════════════════ -->
+<section id="splash">
+  <p id="splash-sub">a little something for you ✨</p>
+  <!-- CUSTOMIZE: Change the name below (Prakjyoti Paul) -->
+  <h1 id="splash-name"></h1>
+  <p id="splash-tap">tap anywhere to open</p>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — LANDING
+══════════════════════════════════════════════ -->
+<section id="landing">
+  <canvas id="confetti-canvas"></canvas>
+  <p class="landing-eyebrow reveal">today is all about you 🎀</p>
+  <h2 class="landing-heading reveal">
+    Happy Birthday,<br/><em>Prakjyoti!</em>
+  </h2>
+  <p class="landing-sub reveal">
+    You deserve every beautiful thing this world has to offer.<br/>
+    We made you something small — straight from our hearts.
+  </p>
+  <div class="scroll-hint reveal">
+    <span>scroll down</span>
+    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 — ENVELOPES
+══════════════════════════════════════════════ -->
+<section id="envelopes">
+  <h2 class="section-title reveal">letters for you 💌</h2>
+  <p class="section-sub reveal">tap an envelope to open it</p>
+
+  <div class="envelopes-grid">
+
+    <!-- ENVELOPE 1 — PRANAV -->
+    <div class="env-wrapper">
+      <div class="envelope" id="env-1" onclick="openEnvelope(1)">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-seal"><span>🌸</span></div>
+          <span class="env-sender">from Pranav</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENVELOPE 2 — PRATIK -->
+    <div class="env-wrapper">
+      <div class="envelope" id="env-3" onclick="openEnvelope(3)">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-seal"><span>⭐</span></div>
+          <span class="env-sender">from Pratik</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENVELOPE 3 — PRASHI -->
+    <div class="env-wrapper">
+      <div class="envelope" id="env-2" onclick="openEnvelope(2)">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-seal"><span>💜</span></div>
+          <span class="env-sender">from Prashi</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4 — MEMORY WALL
+══════════════════════════════════════════════ -->
+<section id="memories">
+  <h2 class="section-title reveal" style="text-align:center;margin-bottom:8px;">our favourite moments 📸</h2>
+  <p class="section-sub reveal" style="margin-bottom:48px;">the ones we'll never forget</p>
+
+  <div class="polaroid-grid">
+    <!-- CUSTOMIZE: Replace emoji with <img> tags pointing to your photos, update captions -->
+    <div class="polaroid">
+      <img class="polaroid-img" src="holi.jpg?v=3" alt="Holi (Not Holi)" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Holi (Not Holi)<br/><span style="font-size:12px;opacity:0.85;">"Random day, Holi energy."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="fest.jpg?v=3" alt="Fest" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Fest<br/><span style="font-size:12px;opacity:0.85;">"Peak masti, zero regrets."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="freshers.jpg?v=3" alt="Freshers" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Freshers<br/><span style="font-size:12px;opacity:0.85;">"Where the chaos began."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="night_shadow.jpg?v=3" alt="Night Shadow" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Night Shadow<br/><span style="font-size:12px;opacity:0.85;">"Raat ki pagalpanti."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="with_pranav.jpg?v=3" alt="With Pranav" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">With Pranav<br/><span style="font-size:12px;opacity:0.85;">"Professional Pranav torture."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="with_pratik.jpg?v=3" alt="With Pratik" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">With Pratik<br/><span style="font-size:12px;opacity:0.85;">"Pratik fighting for his life."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="with_prashi.jpg?v=3" alt="With Prashi" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">With Prashi<br/><span style="font-size:12px;opacity:0.85;">"Just vibes and chill."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="khandagiri_trip.jpg?v=3" alt="Khandagiri Trip" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Khandagiri Trip<br/><span style="font-size:12px;opacity:0.85;">"Trip of the year."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="google_meet.jpg?v=3" alt="Movie Night" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Movie Night<br/><span style="font-size:12px;opacity:0.85;">"Movie? Kaunsi movie?"</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="pizza_night.jpg?v=3" alt="Pizza Night" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Pizza Night<br/><span style="font-size:12px;opacity:0.85;">"PPT, bhookh aur pizza."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="first_class_trip.jpg?v=3" alt="First Class Trip" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">First Class Trip<br/><span style="font-size:12px;opacity:0.85;">"The OG group photo."</span></p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="evening_chill.jpg?v=3" alt="Evening Chill" loading="lazy" width="300" height="300"/>
+      <p class="polaroid-caption">Evening Chill<br/><span style="font-size:12px;opacity:0.85;">"Sunset, peace, and quiet moments."</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 5 — TIMELINE
+══════════════════════════════════════════════ -->
+<section id="timeline">
+  <h2 class="section-title reveal" style="text-align:center;margin-bottom:8px;">us, through the years</h2>
+  <p class="section-sub reveal" style="margin-bottom:60px;">a little history of the best friendship</p>
+
+  <div class="timeline-line">
+    <!-- CUSTOMIZE: Replace years and memories with real ones -->
+    <div class="timeline-entry">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <p class="timeline-year">💻 THE FIRST HELLO</p>
+        <p class="timeline-text">It all started in the computer lab. A simple WhatsApp group brought us together, and slowly strangers turned into friends. During our first exams, we grew even closer, helping each other survive the stress. And what better way to celebrate than our first trip together to a temple after the exams. A small journey that marked the beginning of countless memories.</p>
+      </div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <p class="timeline-year">🎬 MBA GARDEN CHRONICLES</p>
+        <p class="timeline-text">From online movie nights to watching films together in person, every movie became special because of the company. Our favorite place was always MBA Garden 🌿—the spot where we spent countless hours talking, laughing, and creating memories. More than a garden, it became our second home in college.</p>
+      </div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <p class="timeline-year">🏸 THE BADMINTON DAYS</p>
+        <p class="timeline-text">Some of our funniest memories were made while playing badminton. Pranav proudly earned the title of the worst player 😂, while Pratik was so dedicated that he practically broke the ground with his knees! Between missed shots, dramatic dives, and endless teasing, we laughed so hard that our stomachs hurt. Those games were never about winning—they were about the joy we shared together.</p>
+      </div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <p class="timeline-year">🎂 ANOTHER YEAR, ANOTHER CHAPTER</p>
+        <p class="timeline-text">And here we are today—celebrating your birthday and the beautiful person you continue to become. 🥳✨ Another year older, a little wiser, and still the same cheerful soul who can talk for hours and then suddenly run out of energy. 😂💜</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 6 — CLOSING
+══════════════════════════════════════════════ -->
+<section id="closing">
+  <div class="hearts-container" id="hearts-container"></div>
+
+  <p class="closing-wish reveal">
+    "May this year bring you everything you've been dreaming of — 
+    the adventures, the quiet moments, the laughter, and all the love 
+    you so freely give to everyone around you."
+  </p>
+
+  <p class="closing-names reveal">
+    Happy Birthday, Prakjyoti 🌸<br/>
+    <span style="font-size:0.65em;color:var(--muted);">with love from</span><br/>
+    Pranav &nbsp;·&nbsp; Prashi &nbsp;·&nbsp; Pratik
+  </p>
+</section>
+
+<script>
+/* ══ SPLASH NAME ANIMATION ══ */
+(function() {
+  const name = "Prakjyoti Paul";
+  const el = document.getElementById('splash-name');
+  let delay = 0.7;
+  name.split('').forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'name-char';
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.animationDelay = delay + 's';
+    el.appendChild(span);
+    delay += ch === ' ' ? 0.05 : 0.07;
+  });
+})();
+
+/* ══ PETAL CANVAS ══ */
+(function() {
+  const canvas = document.getElementById('petal-canvas');
+  const ctx = canvas.getContext('2d');
+  let petals = [];
+  const COLORS = ['#F9C8D4','#E8A0B8','#D4B0E8','#F5D0E8','#EAC8F5'];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makePetal() {
+    return {
+      x: Math.random() * canvas.width,
+      y: -20,
+      r: Math.random() * 8 + 4,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      speed: Math.random() * 1.2 + 0.6,
+      drift: (Math.random() - 0.5) * 0.8,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.04,
+      opacity: Math.random() * 0.5 + 0.3
+    };
+  }
+
+  for (let i = 0; i < 28; i++) {
+    const p = makePetal();
+    p.y = Math.random() * canvas.height;
+    petals.push(p);
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.globalAlpha = p.opacity;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach((p, i) => {
+      p.y += p.speed;
+      p.x += p.drift;
+      p.angle += p.spin;
+      if (p.y > canvas.height + 20) {
+        petals[i] = makePetal();
+      }
+      drawPetal(p);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ══ SPLASH CLICK → LANDING ══ */
+let musicStarted = false;
+document.getElementById('splash').addEventListener('click', function() {
+  document.getElementById('landing').scrollIntoView({ behavior: 'smooth' });
+  startMusic();
+});
+
+/* ══ MUSIC ══ */
+const musicBtn = document.getElementById('music-btn');
+const playIcon = document.getElementById('play-icon');
+const pauseIcon = document.getElementById('pause-icon');
+const bgAudio = document.getElementById('bg-audio');
+let isPlaying = false;
+let usingAudio = false; // true = HTML5 audio, false = YouTube
+let ytPlayer;
+let ytReady = false;
+let wantsToPlay = false;
+
+// Load YouTube API as fallback
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('yt-player', {
+    height: '1',
+    width: '1',
+    videoId: 'qJPr26Lax4Y',
+    playerVars: {
+      'autoplay': 0, 'controls': 0, 'loop': 1,
+      'playlist': 'qJPr26Lax4Y', 'playsinline': 1,
+      'rel': 0, 'showinfo': 0, 'modestbranding': 1
+    },
+    events: {
+      'onReady': function() { ytReady = true; if (wantsToPlay && !isPlaying) tryYouTube(); },
+      'onStateChange': function(e) { if (e.data === YT.PlayerState.ENDED) ytPlayer.playVideo(); }
+    }
+  });
+}
+
+function showMusicPlayer() {
+  const player = document.getElementById('music-player');
+  if (player) { player.style.opacity = '1'; player.style.pointerEvents = 'auto'; }
+}
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+  wantsToPlay = true;
+
+  // Try HTML5 audio first (most reliable on click)
+  bgAudio.volume = 0;
+  const playPromise = bgAudio.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      // HTML5 audio works!
+      usingAudio = true;
+      isPlaying = true;
+      fadeInAudio();
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+      showMusicPlayer();
+    }).catch(() => {
+      // HTML5 audio failed (no file or blocked), try YouTube
+      tryYouTube();
+    });
+  } else {
+    // Old browser, try YouTube
+    tryYouTube();
+  }
+}
+
+function tryYouTube() {
+  if (isPlaying) return;
+  if (ytReady) {
+    try {
+      ytPlayer.setVolume(0);
+      ytPlayer.playVideo();
+      usingAudio = false;
+      isPlaying = true;
+      fadeInYt();
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+      showMusicPlayer();
+    } catch(e) {
+      showMusicPlayer();
+    }
+  } else {
+    // YouTube not ready yet, show player so user can manually click
+    setTimeout(() => {
+      showMusicPlayer();
+      if (!isPlaying && ytReady) tryYouTube();
+    }, 3000);
+  }
+}
+
+function fadeInAudio() {
+  let vol = 0;
+  const target = 0.5;
+  const interval = setInterval(() => {
+    if (isPlaying && vol < target) {
+      vol = Math.min(vol + 0.02, target);
+      bgAudio.volume = vol;
+    } else {
+      bgAudio.volume = target;
+      clearInterval(interval);
+    }
+  }, 60);
+}
+
+function fadeInYt() {
+  let vol = 0;
+  const target = 50;
+  const interval = setInterval(() => {
+    if (ytReady && isPlaying && vol < target) {
+      vol += 2;
+      ytPlayer.setVolume(Math.min(vol, target));
+    } else {
+      if (ytReady) ytPlayer.setVolume(target);
+      clearInterval(interval);
+    }
+  }, 60);
+}
+
+musicBtn.addEventListener('click', function() {
+  if (!musicStarted) { startMusic(); return; }
+
+  if (isPlaying) {
+    if (usingAudio) bgAudio.pause(); else if (ytReady) ytPlayer.pauseVideo();
+    isPlaying = false;
+    playIcon.style.display = 'block';
+    pauseIcon.style.display = 'none';
+  } else {
+    if (usingAudio) { bgAudio.play(); } else if (ytReady) { ytPlayer.playVideo(); }
+    isPlaying = true;
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = 'block';
+  }
+});
+
+/* ══ CONFETTI ══ */
+let confettiFired = false;
+function fireConfetti() {
+  if (confettiFired) return;
+  confettiFired = true;
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  const pieces = [];
+  const COLORS = ['#F9C8D4','#C45C78','#B48FD4','#EAD5F5','#F5D0E8','#FFD700','#FF9999'];
+  for (let i = 0; i < 120; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height * 0.5 - canvas.height * 0.5,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      speed: Math.random() * 3 + 2,
+      drift: (Math.random() - 0.5) * 2,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.15,
+      life: 1
+    });
+  }
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.y += p.speed;
+      p.x += p.drift;
+      p.angle += p.spin;
+      p.life -= 0.008;
+      if (p.life > 0 && p.y < canvas.height + 20) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }
+    });
+    if (alive && frame < 240) { frame++; requestAnimationFrame(draw); }
+    else { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  draw();
+}
+
+/* ══ INTERSECTION OBSERVER ══ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+      if (entry.target.id === 'landing' || entry.target.closest('#landing')) {
+        fireConfetti();
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const landingSection = document.getElementById('landing');
+if (landingSection) revealObserver.observe(landingSection);
+
+const polaroidObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, idx) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('revealed'), idx * 120);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.polaroid').forEach(el => polaroidObserver.observe(el));
+
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('revealed');
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.timeline-entry').forEach(el => timelineObserver.observe(el));
+
+/* ══ ENVELOPE LOGIC ══ */
+let openEnvId = null;
+function openEnvelope(n) {
+  if (openEnvId && openEnvId !== n) closeEnvelope(openEnvId);
+  const env = document.getElementById('env-' + n);
+  const letter = document.getElementById('letter-' + n);
+  const backdrop = document.getElementById('letter-backdrop');
+  if (env.classList.contains('open')) {
+    closeEnvelope(n);
+  } else {
+    env.classList.add('open');
+    if (letter) letter.classList.add('visible');
+    if (backdrop) backdrop.classList.add('visible');
+    openEnvId = n;
+  }
+}
+function closeEnvelope(n) {
+  const env = document.getElementById('env-' + n);
+  const letter = document.getElementById('letter-' + n);
+  const backdrop = document.getElementById('letter-backdrop');
+  if (env) env.classList.remove('open');
+  if (letter) letter.classList.remove('visible');
+  if (openEnvId === n) openEnvId = null;
+  
+  let anyOpen = false;
+  for (let i = 1; i <= 3; i++) {
+    const l = document.getElementById('letter-' + i);
+    if (l && l.classList.contains('visible')) anyOpen = true;
+  }
+  if (!anyOpen && backdrop) {
+    backdrop.classList.remove('visible');
+  }
+}
+function closeAllLetters() {
+  for (let i = 1; i <= 3; i++) {
+    closeEnvelope(i);
+  }
+}
+
+/* ══ FLOATING HEARTS ══ */
+(function() {
+  const container = document.getElementById('hearts-container');
+  const emojis = ['🌸','💜','✨','💗','🌷','⭐','💕'];
+  function addHeart() {
+    const el = document.createElement('span');
+    el.className = 'heart';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (Math.random() * 16 + 14) + 'px';
+    const dur = Math.random() * 6 + 7;
+    const delay = Math.random() * 4;
+    el.style.animation = `floatHeart ${dur}s ${delay}s ease-in-out infinite`;
+    container.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, (dur + delay + 1) * 1000 * 3);
+  }
+  for (let i = 0; i < 14; i++) addHeart();
+  setInterval(addHeart, 3000);
+})();
+
+/* ══ CONFETTI FIRES ON LANDING REVEAL ══ */
+const landingRevealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) fireConfetti(); });
+}, { threshold: 0.3 });
+const landingEl = document.getElementById('landing');
+if (landingEl) landingRevealObserver.observe(landingEl);
+
+/* ══ SHOW MUSIC PLAYER ON SCROLL ══ */
+const splashObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) {
+      showMusicPlayer();
+    }
+  });
+}, { threshold: 0.1 });
+const splashEl = document.getElementById('splash');
+if (splashEl) splashObserver.observe(splashEl);
+</script>
+
+<!--
+════════════════════════════════════════════════
+  HOW TO SHARE THIS:
+
+  OPTION A — Open locally:
+  Just double-click this index.html file in your file manager.
+  It works instantly in any browser, no internet needed.
+
+  OPTION B — Host free on Netlify (easiest, 60 seconds):
+  1. Go to https://netlify.com and sign up free
+  2. Drag and drop this index.html file onto the Netlify dashboard
+  3. Netlify gives you a link like https://happy-birthday-xyz.netlify.app
+  4. Send that link to Prakjyoti!
+
+  OPTION C — Host free on GitHub Pages:
+  1. Create a free GitHub account at github.com
+  2. New repo → name it anything → upload this file as index.html
+  3. Go to Settings → Pages → Source: main branch → Save
+  4. Your site is live at https://yourusername.github.io/repo-name
+
+  TO CUSTOMIZE:
+  Ctrl+F for "CUSTOMIZE:" comments to find all placeholders
+════════════════════════════════════════════════
+-->
+  <!-- Letter Modals -->
+  <div class="letter-card" id="letter-1">
+    <button class="letter-close" onclick="closeEnvelope(1)">×</button>
+    <p class="letter-from">HALOOO PJ 🎉🎂</p>
+    <p class="letter-text">
+      Happy Birthdayyy! 🥳✨<br/><br/>
+      Sabse pehle toh bhagwan kare iss saal tum healthy raho, khush raho aur pichle saal wali health wali problems dobara kabhi na aaye. 🙏❤️ Bas haste raho, maze karte raho aur life ko waise hi enjoy karte raho jaise karti ho.<br/><br/>
+      Aur haan, thoda kam risk liya karo life mein 😭😂. Kabhi-kabhi lagta hai tum life ko normal mode pe khelne se mana kar chuki ho. Har baar kuch na kuch aisa kar deti ho jisse baad mein sunkar hansi bhi aati hai aur tension bhi.<br/><br/>
+      Waise ek cheez jo mujhe tumhari genuinely achhi lagti hai, woh yeh ki tum random logon ki baaton ko zyada importance nahi deti. Family aur close friends ko priority deti ho, aur honestly aaj ke time mein yeh kaafi rare quality hai. ❤️<br/><br/>
+      Aur madam, khud ko underestimate karna thoda kam karo. Tum jitna sochti ho na, usse zyada capable ho. Haan haan, zyada khush mat hona, birthday hai isliye itna compliment mil raha hai. 😌😭 Jaisi ho waise hi rehna. Kisi aur ke standards pe khud ko change karne ki zarurat nahi hai. Tumhari apni personality hai, apna vibe hai, aur wahi tumhe alag banata hai.<br/><br/>
+      Bhale hi aaj hum sab saath nahi hain, lekin jab milenge tab celebration toh pakka hoga. Itne saare memories banaye hain — random Holi, trips, fest, late-night bakchodi aur endless photos — toh birthday bhi properly celebrate hona chahiye. 🎉✨<br/><br/>
+      <strong>Happy Birthday PJ! 🎂❤️</strong><br/><br/>
+      Khush raho, healthy raho aur life mein jo bhi karna hai usme phod dena. ✨<br/><br/>
+      <strong>Aur haan...</strong><br/>
+      <strong>Party toh deni hi padegi. 🍕💸</strong><br/>
+      <strong>Bach ke toh jaa nahi paaogi. 😭😂🎉</strong>
+    </p>
+    <p style="font-family:'Dancing Script',cursive;font-size:20px;color:var(--deep);margin-top:16px;text-align:right;">— Pranav 🎂</p>
+  </div>
+
+  <div class="letter-card" id="letter-2">
+    <button class="letter-close" onclick="closeEnvelope(2)">×</button>
+    <p class="letter-from">Happy Birthday! 🎉🎂💖</p>
+    <p class="letter-text">
+      It feels like just yesterday we started our first year of college, and now we've successfully completed an entire year together! 🏫✨ This year has been filled with so many memories, laughter, and countless moments with our group. 🤗💫<br/><br/>
+      From attending classes to randomly deciding to roam around and visit shops for the smallest reasons 🛍️😂, every moment became more fun because you were there. Your cheerful nature 🌸 and endless conversations 🗣️💕 always bring life to our group. It's funny how you can talk non-stop for hours and then suddenly get tired of talking 😆☕, but that's one of the many things that makes you unique.<br/><br/>
+      Thank you for being such a wonderful friend, for all the laughs 😂, the memories 📸, and the good times we've shared. I hope this birthday brings you as much happiness as you bring to everyone around you. 🌟💝<br/><br/>
+      May your year ahead be filled with success 🎓, good health 🌷, endless joy 😊, and lots of beautiful memories. ✨<br/><br/>
+      <strong>Happy Birthday once again! 🎂🎈🥳</strong>
+    </p>
+    <p style="font-family:'Dancing Script',cursive;font-size:20px;color:var(--deep);margin-top:16px;text-align:right;">— Prashi 🌷</p>
+  </div>
+
+  <div class="letter-card" id="letter-3">
+    <button class="letter-close" onclick="closeEnvelope(3)">×</button>
+    <p class="letter-from">Heyy Pj! ✨</p>
+    <p class="letter-text">
+      First of all a very Happyyy Birthdayyy Buddy!! ✨<br/><br/>
+      Ykw... you are god's most special creation. Your smile, your nature, the way you handle situations, the way you understands everyone, your childish behaviour, your dark mind (I know kitna dark hai toh chupane ki jarurat nhi) everything is just so good. I am really blessed to have you as my friend. You really made my college life way more easier and adventurous. I know itna tarif hazam nhi hoga tereko lekin aaj ke din chalta hai. You deserve this. 😉<br/><br/>
+      I know humari dosti ki starting kafi awkward thi. Mere se dar rahi thi tu 😒. But now... meko dar lagta hai tere se. Sasti bangali kala jadu bhi nhi sikhi hai but koi nhi I know tu sikh legi aur mere pe hi experiment karegi 🤡.<br/><br/>
+      Humara 1st chat bme ke assignment se start hua aur aab late night chats chalti hai. Pehli bar wo jagarnath temple ghumne gaye toh dono ke bich itni awkwardness ki dhang se utna baat tak nhi kiye. Aur aab kahi bhi jaye kahi bhi mile bas bakar bakar karte rehte hai.<br/><br/>
+      Sabse best part of this friendship is when we fight or make fun of each other. I really love when we tease each other. Wo alag baat hai last mein maar mujhe hi khana padta hai. You have taught me many things for which I will always be thankful to you. 🙏❤️<br/><br/>
+      Hamesa yaad rakhna yarr you have much more potential then you think you have. Kabhi bhi apne capabilities ko underestimate mat karna. Aur hamesa muskurate rehna. Kitni hi problems kyu na ho sabka ka solution aa jata hai. Bas apni ye childish spark ko fade mat hone dena pj. This is what makes you special.<br/><br/>
+      I know bahut jyda likh diya hu. Iske liye marna mat. Anyways party toh tu degi hi. Tab tak ke liye keep smiling and keep enjoying. 🎉❤️
+    </p>
+    <p style="font-family:'Dancing Script',cursive;font-size:20px;color:var(--deep);margin-top:16px;text-align:right;">— Pratik ⭐</p>
+  </div>
+
+  <div class="letter-backdrop" id="letter-backdrop" onclick="closeAllLetters()"></div>
+</body>
+</html>
